@@ -1711,6 +1711,11 @@ input, select, textarea, button { font-family: var(--sans); font-size: 16px; }
 .hotel-card__distance { margin: 0; font-size: 14px; line-height: 1.5; color: var(--sage); }
 .hotel-card__perks { display: flex; flex-wrap: wrap; gap: 6px; }
 .hotel-card__fine { margin: 0; font-size: 13px; line-height: 1.5; color: var(--faint); }
+/* Money a guest is committing is not a footnote: same size as the fine print
+   above, but in the body colour so it doesn't get skimmed past. */
+.hotel-card__terms { margin: 0; font-size: 13px; line-height: 1.5; color: var(--nav-link); }
+.hotel-card__terms strong { color: var(--ink); }
+.hotel-card__fine + .hotel-card__terms { margin-top: 6px; }
 .hotel-card__perk {
   margin: 0;
   display: inline-flex;

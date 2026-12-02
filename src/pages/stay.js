@@ -80,6 +80,7 @@ export default function stay(W) {
                 : "";
             })()}
             ${h.availableNote ? `<p class="hotel-card__fine">${esc(h.availableNote)}</p>` : ""}
+            ${h.paymentNote ? `<p class="hotel-card__terms"><strong>Payment:</strong> ${esc(h.paymentNote)}</p>` : ""}
             ${
               h.bookEmail || h.bookPhone
                 ? // Booked direct with the hotel rather than through a site.
