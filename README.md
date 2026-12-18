@@ -9,7 +9,7 @@ with nothing to keep running.
 | | |
 |---|---|
 | **Pages** | `/` · `/story/` · `/schedule/` · `/travel/` · `/stay/` · `/explore/` · `/wear/` · `/guests/` · `/faq/` · `/rsvp/` |
-| **Unlisted** | `/weekend-before/` — the Munich weekend. Built like any other page, but deliberately left out of `NAV_LINKS`, so it appears in neither the nav nor the footer. The link gets handed out directly. Nothing hides it from someone who has the URL. |
+| **Unlisted** | `/weekend-before/` — the Munich weekend. Built like any other page, but deliberately left out of `NAV_LINKS`, so it appears in neither the nav nor the footer. The link gets handed out directly. Nothing hides it from someone who has the URL. You pick a crew first and the page shows only that one; `?path=nik` or `?path=amanda`, optionally with `&day=fri|sat|sun`, links straight to it. |
 | **Stack** | Node build script, no dependencies. Plain HTML, CSS and ES modules out the other end. |
 | **Hosting** | GitHub Pages, deployed by GitHub Actions on every push to `main`. |
 | **RSVP** | Google Apps Script web app → the guest-list spreadsheet. |
@@ -31,7 +31,7 @@ Things that are *not* in that file, because they appear exactly once:
 | Home-page hero, the "three things to do quickly" block, the closing RSVP block | [`src/pages/home.js`](src/pages/home.js) |
 | Amanda's and Nik's story copy | [`src/pages/story.js`](src/pages/story.js) |
 | Travel page route steps and the "getting around" cards | [`src/pages/travel.js`](src/pages/travel.js) |
-| The Munich weekend: the eight-day table, both crews, raft day, raft FAQ | `weekend` in [`src/data/wedding-data.js`](src/data/wedding-data.js) |
+| The Munich weekend: both crews' hotels and days, raft day, raft FAQ | `weekend` in [`src/data/wedding-data.js`](src/data/wedding-data.js) |
 | June weather numbers | [`src/pages/wear.js`](src/pages/wear.js) |
 | Colours, type, spacing | [`src/styles/site.css`](src/styles/site.css) (design tokens live at the top) |
 

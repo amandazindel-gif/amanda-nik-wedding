@@ -359,116 +359,229 @@ export const wedding = {
 
   /* ---------- Ask Daisy ---------- */
   /* The Munich weekend before the wedding. Its own page at /weekend-before/,
-     deliberately kept out of the nav: the link is handed out directly. */
+     deliberately kept out of the nav: the link is handed out directly.
+
+     The page asks you to pick a path first, then shows only that crew's hotel
+     and days. Sunday is shared, so the raft blocks live outside `paths`. */
   weekend: {
     eyebrow: "The weekend before · June 11 to 14, 2027 · Munich",
     title: "Prost, Munich!",
-    lede: "Before the wedding, we're kicking things off in Munich. Beer gardens, the old town, Nik's bachelor party, and a float down the Isar on a log raft with a brass band.",
-    heroPhoto: "assets/weekend-munich-hero.jpg",
+    lede: ["Consider this the pre-game, Bavarian style.", "We'll float into wedding week from there ;)"],
+    heroPhoto: "assets/munich-marienplatz.jpg",
     heroAlt: "Munich at sunset from above: the Frauenkirche towers and the New Town Hall over Marienplatz",
-
-    weekEyebrow: "The whole week",
-    weekTitle: "From Munich to the mountains",
-    weekLede: "Here's how the eight days fit together. Munich over the weekend, a couple of free days, then up to Schliersee for the main event.",
-
-    days: [
-      {
-        dow: "Fri", date: "11", title: "Nik's crew flies in", tag: "Nik's crew",
-        body: "Land in Munich, check in at Schwabinger Wahrheit, and kick off the bachelor weekend."
-      },
-      {
-        dow: "Sat", date: "12", title: "Everyone else flies in",
-        groups: [
-          { who: "Nik's crew", what: "The bachelor party. Beer gardens and beers with the boys." },
-          { who: "Amanda's crew", what: "Chill day in Munich. Rooftop drinks, dinner, beer gardens. Plans TBD." }
-        ]
-      },
-      {
-        dow: "Sun", date: "13", title: "Raft day", tag: "Everyone", feature: true,
-        body: "Both crews together, down the Isar all day. Sleep where you slept the nights before.",
-        links: [{ text: "See the raft details", href: "#raft" }]
-      },
-      {
-        dow: "Mon", date: "14", title: "Free day",
-        body: "Yours to do whatever you want. Stay in Munich, day trip to Neuschwanstein Castle or Salzburg, or start heading south to Schliersee."
-      },
-      {
-        dow: "Tue", date: "15", title: "Free day / head to Schliersee",
-        body: "We recommend getting to Schliersee today or Wednesday morning. It's about an hour by train from Munich.",
-        links: [{ text: "How to get there", href: "/travel/" }]
-      },
-      {
-        dow: "Wed", date: "16", title: "Welcome party", tag: "Tracht",
-        body: "Wednesday evening at the Markus Wasmeier Open-Air Museum. Tracht highly encouraged.",
-        links: [{ text: "See the schedule", href: "/schedule/" }, { text: "What to wear", href: "/wear/" }]
-      },
-      {
-        dow: "Thu", date: "17", title: "The wedding",
-        body: "Up the mountain to Stögeralm. Ceremony in the meadow, then dinner and dancing.",
-        links: [{ text: "Wedding day details", href: "/schedule/" }]
-      },
-      {
-        dow: "Fri", date: "18", title: "Chill day in Schliersee",
-        body: "Late breakfast, boat or pool day, no big plans.",
-        links: [{ text: "Things to do", href: "/explore/" }]
-      }
+    heroPosition: "60% 40%",
+    heroActions: [
+      { text: "Pick your path", target: "path", solid: true },
+      { text: "Raft day details", target: "raft" }
     ],
 
-    crewsEyebrow: "Where you're staying",
-    crewsTitle: "Pick your crew",
-    crewsLede: "There are two hotel options, either with Nik's crew or Amanda's. Everyone meets up for the raft on Sunday morning together, then sleeps in the same bed again that night.",
+    pathEyebrow: "Pick your path",
+    pathTitle: "Whose crew are you in?",
+    pathLede: "Tap one to see your hotel and your weekend, day by day. Everyone meets up for the raft on Sunday.",
 
-    crews: [
+    dayTabs: [
+      { id: "fri", weekday: "Fri", date: "11" },
+      { id: "sat", weekday: "Sat", date: "12" },
+      { id: "sun", weekday: "Sun", date: "13" }
+    ],
+
+    paths: [
       {
+        id: "nik",
         tone: "forest",
-        crew: "Nik's crew",
-        name: "Schwabinger Wahrheit",
-        where: "by Geisel · Hohenzollernstraße 5 · Schwabing",
-        photos: [
-          { src: "assets/weekend-schwabinger-room.jpg", label: "Private room", alt: "A private room at Schwabinger Wahrheit with a double bed, a wall-mounted TV and a glass-walled bathroom" },
-          { src: "assets/weekend-schwabinger-dorm.jpg", label: "Shared dorm", alt: "A shared dorm lined with bunk pods, each with its own light and drawers" }
-        ],
-        facts: [
-          { k: "Fly in", v: "Friday, June 11" },
-          { k: "Rooms", v: "Private rooms and shared dorms" },
-          { k: "Nearest U-Bahn", v: "Münchner Freiheit (U3, U6), a few minutes' walk" }
-        ],
-        nights: [
-          { when: "Fri 11", lead: "Chill night.", rest: "Land, check in, find a beer, get some sleep." },
-          { when: "Sat 12", lead: "The bachelor party.", rest: "Beer gardens and beers with the boys." },
-          { when: "Sun 13", lead: "Raft day", rest: "with everyone, then back here for the night." }
-        ],
-        mapQuery: "Schwabinger Wahrheit by Geisel, Hohenzollernstraße 5, 80801 München"
+        who: "Nik",
+        cardTitle: "Nik's Bachelor Party",
+        cardMeta: "Schwabinger Wahrheit · fly in Friday, June 11",
+        cardCta: "See Nik's weekend",
+        cardPhoto: "assets/path-nik-pretzel.jpg",
+        cardPhotoAlt: "Young Nik in a blue shirt, holding a giant pretzel and a glass of orange juice",
+        cardPhotoPosition: "50% 45%",
+        headEyebrow: "Nik's crew",
+        headTitle: "Nik's Bachelor Party",
+        headBody: "Munich has been brewing beer and throwing epic parties for centuries. We've got some catching up to do.",
+        switchText: "Switch to Amanda's path",
+        tabShorts: { fri: "Arrive", sat: "Bachelor", sun: "Raft" },
+        stay: {
+          eyebrow: "Where we're staying",
+          name: "Schwabinger Wahrheit",
+          nameHref: "https://www.geisel-privathotels.de/en/schwabinger-wahrheit",
+          where: "by Geisel · Hohenzollernstraße 5 · Schwabing",
+          photos: [
+            { src: "assets/weekend-schwabinger-courtyard.jpg", alt: "The hotel's bright courtyard, with a sun deck, red deck chairs and the jacuzzi terrace" },
+            { src: "assets/weekend-schwabinger-bar.jpg", alt: "The lobby bar, a long glowing counter under wooden ceiling slats with the hotel's red logo on the wall" },
+            { src: "assets/weekend-schwabinger-restaurant.jpg", alt: "The restaurant, with wooden tables, a carved log bench and a big painted mural" },
+            { src: "assets/weekend-schwabinger-jacuzzi.jpg", alt: "Two guests relaxing in the courtyard jacuzzi on a sunny wooden terrace", objectPosition: "60% 50%" },
+            { src: "assets/weekend-schwabinger-sauna.jpg", alt: "A light wood sauna with a big window looking out onto the courtyard trees" }
+          ],
+          intro: "A modern, family-run hotel in the heart of Schwabing, one of Munich's liveliest neighborhoods. The English Garden is about a five-minute walk away. Also a courtyard jacuzzi and sauna to sweat out our demons.",
+          facts: [
+            { k: "Check in", v: "Friday, June 11" },
+            { k: "Check out", v: "Monday, June 14" }
+          ],
+          roomsLabel: "Room types",
+          roomsLead: "Let Nik know which one you're doing.",
+          roomsNotes: [
+            { lead: "Team rooms", text: " are for the solo travelers, and anyone whose spouse is staying with Amanda's crew. They're already booked at €55 per bed, per night. Just pay Nik back." },
+            { lead: "Private rooms", text: " are for couples, or anyone who'd rather skip what's sure to be incredible pillow talk (nerd). You will need to book directly. These aren't booked and there's no room block, so prices and availability change (last quote was starting at €150 a night). There's free cancellation up to 7 days before, so you might as well lock it in.", link: { text: "Book a private room", href: "https://www.geisel-privathotels.de/en/schwabinger-wahrheit" } }
+          ],
+          rooms: [
+            {
+              id: "team", label: "Team room",
+              photo: "assets/weekend-schwabinger-dorm.jpg",
+              alt: "A team room at Schwabinger Wahrheit with single beds tucked into their own wooden nooks, each with a light and drawers",
+              lead: "Team room.",
+              caption: "Back to our hostel roots, but we've graduated. Six beds per room, each in its own nook, two bathrooms, and a whole lot more comfortable than some of the places we've crashed together."
+            },
+            {
+              id: "private", label: "Private room",
+              photo: "assets/weekend-schwabinger-private.jpg",
+              alt: "A bright private room at Schwabinger Wahrheit with a double bed under a sloped ceiling and a big window",
+              objectPosition: "50% 55%",
+              lead: "Private room.",
+              caption: "There are lots of different room types, so pick whatever tickles your fancy. Your own space, your own bathroom, and all the privacy you want."
+            }
+          ],
+          mapQuery: "Schwabinger Wahrheit by Geisel, Hohenzollernstraße 5, 80801 München"
+        },
+        days: {
+          fri: {
+            title: "Servus, München!",
+            date: "Friday, June 11",
+            lede: "Fly or train into Munich, check in at Schwabinger Wahrheit, and kick things off",
+            steps: [
+              {
+                icon: "map", kicker: "Arrive", title: "However you get here, just get here",
+                body: [
+                  { text: "Whether you're flying in from home or hopping over from elsewhere in Europe, here's how to get to the hotel. Don't worry, Uber is an option too." },
+                  { lead: "Flying into MUC:", text: " Take the S8 or S1 to Marienplatz, then the U3 or U6 to Giselastraße. The hotel also offers an airport transfer, but that'll be pricier." },
+                  { lead: "Training in:", text: " You'll pull into München Hauptbahnhof. Take the U4 or U5 to Odeonsplatz, then the U3 or U6 to Giselastraße." }
+                ],
+                link: { text: "How to get to the hotel", href: "https://www.geisel-privathotels.de/en/schwabinger-wahrheit/services/arrival" }
+              },
+              {
+                icon: "bed", kicker: "Check in", title: "Schwabinger Wahrheit", place: "Hohenzollernstraße 5 · Schwabing",
+                body: [{ text: "Drop your bags. Check-in starts at 3 PM." }]
+              },
+              {
+                icon: "stein", kicker: "Evening", title: "A chill night (in theory)",
+                body: [{ text: "Everyone's invited, plus-ones welcome. No idea what we'll do yet, and open for suggestions. Likely bop around this neighborhood. It's night one, so let's attempt to keep some in the tank (key word: attempt)." }]
+              }
+            ]
+          },
+          sat: {
+            title: "Let's have a day",
+            date: "Saturday, June 12",
+            lede: "The bachelor party. Only the crew.",
+            photos: [
+              { src: "assets/munich-marienplatz.jpg", alt: "Munich at sunset from above: the Frauenkirche towers and the New Town Hall over Marienplatz" },
+              { src: "assets/weekend-sat-eisbach-surfers.jpg", alt: "Surfers in wetsuits waiting their turn at the Eisbach wave beside an old stone bridge" },
+              { src: "assets/weekend-sat-eisbach-float.jpg", alt: "Surfers lining the bank while swimmers float down the Eisbach under green trees" },
+              { src: "assets/weekend-sat-chinese-tower.jpg", alt: "The wooden Chinese Tower rising over a packed beer garden in the English Garden" },
+              { src: "assets/weekend-sat-hofbraeuhaus.jpg", alt: "The Hofbräuhaus hall, with painted vaulted ceilings, hanging lanterns and a server carrying a fistful of steins between packed tables" },
+              { src: "assets/weekend-sat-night-out.jpg", alt: "A packed club with hands in the air and orange smoke cannons going off" }
+            ],
+            note: "In no particular order, and the plan is still coming together. We'll be leaning heavily on our boy Stephen, who lives there. Also, send any ideas to Mitch, better known as Mitch.",
+            steps: [
+              { icon: "towers", kicker: "Downtown", title: "Old town and Marienplatz", body: [{ text: "Wander the old town and take in some of Marienplatz. Ten minutes from the hotel on the U-Bahn." }] },
+              { icon: "waves", kicker: "English Garden", title: "Surf watching, then a float", body: [{ text: "Walk the English Garden and watch the surfers on the Eisbach. Then hop in, float downstream without a worry in the world, and ride the tram back up to where we started. Apparently floating in the river is prohibited, but it's known as a summer pastime, so let's play that one out." }] },
+              { icon: "stein", kicker: "Prost", title: "Beer gardens and beer halls", body: [{ text: "The Chinese Tower beer garden in the English Garden, plus maybe a few of Munich's oldest, most famous beer halls. At one of them, I might even get some practice tapping a barrel." }] },
+              { icon: "cutlery", kicker: "Dinner", title: "Group dinner", body: [{ text: "Might be a good idea to eat." }], placeholder: "Placeholder · dinner spot" },
+              { icon: "cocktail", kicker: "After the sun goes down", title: "The night is young", body: [{ text: "We know Europe has some good nightlife to offer." }] },
+              { icon: "bed", kicker: "Late", title: "Sleep it off", body: [{ text: "Grab what rest we can. The raft bus leaves early Sunday morning." }] }
+            ]
+          }
+        }
       },
       {
-        tone: "brown",
-        crew: "Amanda's crew + everyone else",
-        name: "KOOS Hotel + Apartments",
-        where: "Sonnenstraße 18b · city center, by Karlsplatz (Stachus)",
-        photos: [
-          { src: "assets/weekend-koos-lobby.jpg", label: "Lobby", alt: "The KOOS lobby with green armchairs, a pink sofa and shelves of books and games" },
-          { src: "assets/weekend-koos-room.jpg", label: "Room", alt: "A bright KOOS room with a double bed, a sofa and big windows onto a tree-lined street" }
-        ],
-        facts: [
-          { k: "Fly in", v: "Friday, June 11 or Saturday, June 12" },
-          { k: "Rooms", v: "Apartments with 1 to 3 bedrooms." },
-          { k: "Nearest U-Bahn", v: "Karlsplatz (Stachus) or Sendlinger Tor, a few minutes' walk" }
-        ],
-        note: "Amanda has several apartments, so there's room for plus-ones and friends. Text her and she'll save you a bed.",
-        nights: [
-          { when: "Sat 12", lead: "Chill day in Munich.", rest: "Plans TBD. Friends on Amanda's rooftop, dinner, beer gardens, whatever we feel like." },
-          { when: "Sun 13", lead: "Raft day", rest: "with everyone, then back here for the night." }
-        ],
-        mapQuery: "KOOS Hotel & Apartments, Sonnenstraße 18b, 80331 München"
+        id: "amanda",
+        tone: "terracotta",
+        who: "Amanda",
+        cardTitle: "Come hang with the bride",
+        cardMeta: "KOOS Hotel + Apartments · fly in Friday or Saturday",
+        cardCta: "See Amanda's weekend",
+        cardPhoto: "assets/path-amanda-1995.jpg",
+        cardPhotoAlt: "Little Amanda at the kitchen table in 1995, licking her fingers after a bowl of pasta",
+        cardPhotoPosition: "62% 50%",
+        headEyebrow: "Amanda's crew + everyone else",
+        headTitle: "Come hang with the bride",
+        headBody: "Apartments in the city center, a chill Saturday in Munich, and the raft with everyone.",
+        switchText: "Switch to Nik's path",
+        tabShorts: { fri: "Early", sat: "Hang out", sun: "Raft" },
+        stay: {
+          eyebrow: "Where you're staying",
+          name: "KOOS Hotel + Apartments",
+          where: "Sonnenstraße 18b · city center, by Karlsplatz (Stachus)",
+          photos: [
+            { src: "assets/weekend-koos-lobby.jpg", alt: "The KOOS lobby with green armchairs, a pink sofa and shelves of books and games" },
+            { src: "assets/weekend-koos-room.jpg", alt: "A bright KOOS room with a double bed, a sofa and big windows onto a tree-lined street" }
+          ],
+          facts: [
+            { k: "Fly in", v: "Friday, June 11 or Saturday, June 12" },
+            { k: "Rooms", v: "Apartments with 1 to 3 bedrooms." },
+            { k: "Nearest U-Bahn", v: "Karlsplatz (Stachus) or Sendlinger Tor, a few minutes' walk" }
+          ],
+          note: "Amanda has several apartments, so there's room for plus-ones and friends. Text her and she'll save you a bed.",
+          mapQuery: "KOOS Hotel & Apartments, Sonnenstraße 18b, 80331 München"
+        },
+        days: {
+          fri: {
+            title: "Early arrivals",
+            date: "Friday, June 11",
+            lede: "Coming in Friday? Check in at KOOS and settle in. The rest of the crew rolls in Saturday.",
+            steps: [
+              { icon: "plane", kicker: "Arrive", title: "Land at Munich Airport (MUC)", body: [{ text: "Grab the S-Bahn or a taxi into the city center." }] },
+              {
+                icon: "bed", kicker: "Check in", title: "KOOS Hotel + Apartments", place: "Sonnenstraße 18b · by Karlsplatz (Stachus)",
+                body: [{ text: "Drop your bags. Check-in starts at 3 PM." }],
+                link: { text: "Open address in Maps", href: "https://www.google.com/maps/search/?api=1&query=KOOS%20Hotel%20%26%20Apartments%2C%20Sonnenstra%C3%9Fe%2018b%2C%2080331%20M%C3%BCnchen" }
+              },
+              { icon: "parasol", kicker: "Evening", title: "Free night", body: [{ text: "Nothing planned yet. Rest up for Saturday." }], placeholder: "Placeholder · Friday night plan, if any" }
+            ]
+          },
+          sat: {
+            title: "Chill day in Munich",
+            date: "Saturday, June 12",
+            lede: "Plans TBD. Friends on Amanda's rooftop, dinner, beer gardens, whatever we feel like.",
+            photos: [{ src: "assets/munich-marienplatz.jpg", alt: "Munich at sunset from above: the Frauenkirche towers and the New Town Hall over Marienplatz" }],
+            steps: [
+              { icon: "plane", kicker: "Morning", title: "Fly in", body: [{ text: "Land at MUC and head to KOOS. Check-in starts at 3 PM, so drop your bags and go explore." }] },
+              { icon: "house", kicker: "Afternoon", title: "Old town and beer gardens", place: "Marienplatz and around", body: [{ text: "Wander the old town and find a beer garden." }] },
+              { icon: "parasol", kicker: "Evening", title: "Rooftop drinks and dinner", place: "Amanda's rooftop at KOOS", body: [{ text: "Friends on the rooftop, then dinner somewhere nearby." }], placeholder: "Placeholder · Saturday plan" },
+              { icon: "bed", kicker: "Late", title: "Early-ish night", body: [{ text: "The raft bus leaves early Sunday morning." }] }
+            ]
+          }
+        }
       }
     ],
 
-    crewsPlaceholder: "Placeholder · room costs, check-in and check-out dates, and how to pay",
+    /* Sunday is the same for both crews. */
+    sunday: {
+      title: "How the schedule unfolds",
+      date: "Sunday, June 13",
+      lede: "Both crews together, down the Isar all day. Sleep where you slept the nights before.",
+      steps: [
+        { icon: "bus", kicker: "Early morning", title: "Bus out of Munich", body: [{ text: "We get picked up at a central spot in Munich and bused about 30 km south to Wolfratshausen, where the raft starts." }], placeholder: "Placeholder · meeting spot and time" },
+        {
+          icon: "note", kicker: "Cast off", title: "Board the raft",
+          body: [{ text: "The brass band strikes up, the rafter calls \"O'zapft is!\" and we push off. Breakfast comes out on board: Leberkäs, sausages, pretzels and rolls." }],
+          photo: { src: "assets/weekend-raft-isar.jpg", alt: "Log rafts full of people drifting down a calm, green stretch of the Isar between wooded hills" }
+        },
+        { icon: "fork", kicker: "Midday · 2.5 to 3 hrs in", title: "Lunch at Mühltal", body: [{ text: "We pull in at the beer garden at Gasthaus zur Mühle for roast pork and dumplings. An hour or so off the raft. If the weather's bad, lunch moves indoors." }] },
+        { icon: "slide", kicker: "Afternoon", title: "The slides", body: [{ text: "Back on the river for the raft slides, including the big one at Mühltal: 365 m long with an 18 m drop. Then past the Georgenstein, a rock sitting right in the middle of the river." }] },
+        {
+          icon: "pin", kicker: "Around 4 to 5 PM", title: "Land in Thalkirchen",
+          body: [{ text: "We tie up at the Floßlände in Thalkirchen, back in Munich. The U3 at Thalkirchen (Tierpark) is a short walk: ride it to Sendlinger Tor for KOOS, or Münchner Freiheit for Schwabinger Wahrheit." }],
+          link: { text: "Where we land", href: "https://www.google.com/maps/search/?api=1&query=Zentrall%C3%A4nde%20Thalkirchen%2C%20M%C3%BCnchen" }
+        },
+        { icon: "bed", kicker: "Sunday night", title: "Same bed as last night", body: [{ text: "We'll see where the wind takes us, but at the end of the night, the plan would be for everyone to sleep where they stayed Friday and Saturday." }] }
+      ],
+      faqCta: "What to bring + raft FAQ"
+    },
 
     raft: {
       eyebrow: "Sunday, June 13 · Both crews",
       title: "Raft day on the Isar",
-      lede: "This is the big one. A giant log raft, a brass band, a keg, and about 30 km of river from Wolfratshausen back into Munich, with wooden raft slides along the way. It's an old Bavarian tradition and an all-day party.",
+      lede: "This is the big one. These things are booked out nearly a year in advance. We'll have our own private giant log raft, a brass band, a wooden barrel keg, and about 30 km of river from Wolfratshausen back into Munich, with wooden raft slides along the way. It's an old Bavarian tradition and an all-day party.",
       photo: "assets/weekend-raft-isar.jpg",
       photoAlt: "Log rafts full of people drifting down a calm, green stretch of the Isar between wooded hills",
       stats: [
@@ -476,35 +589,6 @@ export const wedding = {
         { v: "4 to 6 hrs", k: "On the water, depending on the river" },
         { v: "3 slides", k: "The longest is 365 m with an 18 m drop" },
         { v: "Rain or shine", k: "A tarp goes up if it pours" }
-      ],
-      timelineTitle: "How the day goes",
-      timeline: [
-        {
-          when: "Early morning", what: "Bus out of Munich",
-          body: "We get picked up at a central spot in Munich and bused about 30 km south to Wolfratshausen, where the raft starts.",
-          placeholder: "Placeholder · meeting spot and time"
-        },
-        {
-          when: "Cast off", what: "Board the raft",
-          body: "The brass band strikes up, the rafter calls \"O'zapft is!\" and we push off. Breakfast comes out on board: Leberkäs, sausages, pretzels and rolls."
-        },
-        {
-          when: "Midday · 2.5 to 3 hrs in", what: "Lunch at Mühltal",
-          body: "We pull in at the beer garden at Gasthaus zur Mühle for roast pork and dumplings. An hour or so off the raft. If the weather's bad, lunch moves indoors."
-        },
-        {
-          when: "Afternoon", what: "The slides",
-          body: "Back on the river for the raft slides, including the big one at Mühltal: 365 m long with an 18 m drop. Then past the Georgenstein, a rock sitting right in the middle of the river."
-        },
-        {
-          when: "Around 4 to 5 PM", what: "Land in Thalkirchen",
-          body: "We tie up at the Floßlände in Thalkirchen, back in Munich. The U3 at Thalkirchen (Tierpark) is a short walk: ride it to Sendlinger Tor for KOOS, or Münchner Freiheit for Schwabinger Wahrheit.",
-          link: { text: "Where we land", href: "https://www.google.com/maps/search/?api=1&query=Zentrall%C3%A4nde%20Thalkirchen%2C%20M%C3%BCnchen" }
-        },
-        {
-          when: "Sunday night", what: "Same bed as last night",
-          body: "We'll see where the wind takes us, but at the end of the night, the plan would be for everyone to sleep where they stayed Friday and Saturday."
-        }
       ],
       includedTitle: "What's included",
       included: [
@@ -536,8 +620,8 @@ export const wedding = {
     faqEyebrow: "Raft questions",
     faqTitle: "Before you float",
     faqs: [
-      { q: "How do I get a spot?", a: "Tell Amanda or Nik you're in. Seats on the raft are limited and we need to give them names by end of January.", placeholder: "Placeholder · sign-up deadline" },
-      { q: "What does it cost?", a: "Price is $210 per person.", placeholder: "Placeholder · cost and payment" },
+      { q: "How do I get a spot?", a: "Tell Amanda or Nik you're in. Seats on the raft are limited and we need to give them names by end of January." },
+      { q: "What does it cost?", a: "It'll depend on the final count, but roughly €200 per person.", placeholder: "Placeholder · how to pay" },
       { q: "Where and when do we meet?", a: "A central spot in Munich, early Sunday morning. Each group will head there together.", placeholder: "Placeholder · meeting spot and time" },
       { q: "How long is it?", a: "Plan on the whole day. It's about 4 to 6 hours on the water depending on the river, and we land back in Munich around 4 or 5 PM." },
       { q: "What if it rains?", a: "It still goes. The crew puts a tarp up over the raft. It's only called off if the river is too high." },
@@ -548,19 +632,27 @@ export const wedding = {
       { q: "Where do I sleep Sunday night?", a: "Same place as Friday and Saturday. Schwabinger Wahrheit for Nik's crew, KOOS for everyone else." }
     ],
 
-    closing: {
+    onward: {
       eyebrow: "Monday on",
-      title: "Then, to the lake",
-      body: "Monday and Tuesday are yours. Get to Schliersee on Tuesday or Wednesday morning: the blue-and-white BRB train runs from München Hauptbahnhof toward Bayrischzell and takes about an hour.",
+      title: "The in between",
+      lede: "Monday and Tuesday are yours. A few ideas:",
+      ideas: [
+        "Stay in Munich longer",
+        "Hop on the train into Austria (Salzburg is 1.5 hours away)",
+        "Rent a car and add Liechtenstein to your country count (2.5 hours away)",
+        "See the castle that inspired Disney, Neuschwanstein (2 hours away). It might be best as a group tour from Munich. Look into this early."
+      ],
+      close: "Ask us for ideas, we've been there once or twice. Share your plans in case others are able to tag along. Either way, see you at the lake.",
       links: [
         { text: "Getting to Schliersee", href: "/travel/" },
         { text: "Where to stay there", href: "/stay/" },
         { text: "Wedding week schedule", href: "/schedule/" }
       ],
+      photo: "assets/weekend-neuschwanstein.jpg",
+      photoAlt: "Neuschwanstein Castle on a forested hill, with lakes and the Alps behind",
       footer: "Questions about the weekend? Just text Nik or Amanda."
     }
   },
-
   daisyChips: [
     "When and where is the wedding?",
     "How do I get to Schliersee?",
