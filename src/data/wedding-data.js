@@ -599,15 +599,33 @@ export const wedding = {
           sat: {
             title: "Chill day in Munich",
             date: "Saturday, June 12",
-            lede: "Nothing too ambitious. A spa morning, the old town, lunch on the rooftop and a beer garden.",
+            lede: "More of us land through the day. Breakfast, the old town, lunch up on the rooftop, and a beer garden to finish.",
             photos: [{ src: "assets/munich-marienplatz.jpg", alt: "Munich at sunset from above: the Frauenkirche towers and the New Town Hall over Marienplatz" }],
             steps: [
-              { icon: "waves", kicker: "Morning", title: "Spa morning", body: [{ text: "Start slow. KOOS guests get 25% off a day pass at body + soul, the gym and spa, so ask at reception on your way out." }] },
-              { icon: "towers", kicker: "Late morning", title: "Stroll around the old town", place: "Marienplatz and around", body: [{ text: "Wander into the old town and see where it takes you. Marienplatz is about fifteen minutes on foot from the hotel." }] },
-              { icon: "cutlery", kicker: "Midday", title: "Order food up to the rooftop", place: "Amanda's rooftop at KOOS", body: [{ text: "Order in, eat on the rooftop and share a few drinks. The easiest part of the day." }] },
-              { icon: "stein", kicker: "Afternoon", title: "Head to a beer garden", body: [{ text: "Out to a beer garden for the afternoon. The Chinese Tower in the English Garden is the famous one, and Nik's crew may well be there too." }] },
-              { icon: "fork", kicker: "Evening", title: "Dinner", body: [{ text: "Dinner somewhere nearby." }], placeholder: "TBD · dinner spot" },
-              { icon: "bed", kicker: "Late", title: "Early night in", body: [{ text: "Call it early. The raft bus leaves first thing Sunday morning." }] }
+              {
+                icon: "plane", kicker: "Morning", title: "More of us arrive",
+                body: [
+                  { text: "More guests land through the morning." },
+                  { text: "Breakfast at the hotel or somewhere nearby." }
+                ],
+                placeholder: "TBD \u00b7 spa morning near Old Town"
+              },
+              {
+                icon: "towers", kicker: "Late morning", title: "Stroll around Old Town", place: "Marienplatz",
+                body: [{ text: "Wander into the old town and see where it takes you. Marienplatz is about fifteen minutes on foot from the hotel." }]
+              },
+              {
+                icon: "parasol", kicker: "Midday to afternoon", title: "Order food up to Amanda's rooftop", place: "The Rooftop Suite at KOOS",
+                body: [
+                  { text: "Eat on the rooftop and share a few drinks together. Celebrate the start of the week!" },
+                  { text: "More people will be arriving while we are up there." }
+                ]
+              },
+              {
+                icon: "stein", kicker: "Late afternoon", title: "Out to a beer garden, and stay for dinner",
+                body: [{ text: "Head to one of the big beer gardens and settle in for the evening. The Chinese Tower in the English Garden is the famous one, and Nik's crew may well be there too." }],
+                placeholder: "TBD \u00b7 which beer garden"
+              }
             ]
           }
         }
