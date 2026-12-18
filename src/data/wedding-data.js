@@ -599,32 +599,31 @@ export const wedding = {
           sat: {
             title: "Chill day in Munich",
             date: "Saturday, June 12",
-            lede: "More of us land through the day. Breakfast, the old town, lunch up on the rooftop, and a beer garden to finish.",
+            lede: "More of us land through the day. Breakfast, the old town, lunch up on the rooftop, a beer garden, then an early night in.",
             photos: [{ src: "assets/munich-marienplatz.jpg", alt: "Munich at sunset from above: the Frauenkirche towers and the New Town Hall over Marienplatz" }],
             steps: [
               {
-                icon: "plane", kicker: "Morning", title: "More of us arrive",
-                body: [
-                  { text: "More guests land through the morning." },
-                  { text: "Breakfast at the hotel or somewhere nearby." }
-                ],
-                placeholder: "TBD \u00b7 spa morning near Old Town"
+                icon: "cutlery", kicker: "Morning", title: "Breakfast & Spa (TBD)",
+                body: [{ text: "Breakfast at the hotel or somewhere nearby. Looking into spa options in Old Town." }]
               },
               {
                 icon: "towers", kicker: "Late morning", title: "Stroll around Old Town", place: "Marienplatz",
                 body: [{ text: "Wander into the old town and see where it takes you. Marienplatz is about fifteen minutes on foot from the hotel." }]
               },
               {
-                icon: "parasol", kicker: "Midday to afternoon", title: "Order food up to Amanda's rooftop", place: "The Rooftop Suite at KOOS",
+                icon: "parasol", kicker: "Midday to afternoon", title: "Order food up to Amanda's rooftop",
                 body: [
-                  { text: "Eat on the rooftop and share a few drinks together. Celebrate the start of the week!" },
-                  { text: "More people will be arriving while we are up there." }
+                  { text: "Eat on the rooftop and share a few drinks together. Celebrate the start of wedding week!" },
+                  { text: "More people will be arriving throughout the day." }
                 ]
               },
               {
                 icon: "stein", kicker: "Late afternoon", title: "Out to a beer garden, and stay for dinner",
-                body: [{ text: "Head to one of the big beer gardens and settle in for the evening. The Chinese Tower in the English Garden is the famous one, and Nik's crew may well be there too." }],
-                placeholder: "TBD \u00b7 which beer garden"
+                body: [{ text: "Head to one of the many popular biergartens for the evening!" }]
+              },
+              {
+                icon: "bed", kicker: "Evening", title: "Early night in",
+                body: [{ text: "Sleepover vibes and get ready for the raft." }]
               }
             ]
           }
