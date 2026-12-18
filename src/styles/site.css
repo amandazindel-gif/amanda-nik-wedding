@@ -3012,11 +3012,25 @@ input, select, textarea, button { font-family: var(--sans); font-size: 16px; }
 .wk-types { border-top: 1px dashed var(--line-22); padding-top: 18px; }
 .wk-types__title { font-family: var(--serif); font-size: 19px; font-weight: 600; margin: 0 0 6px; color: var(--ink); }
 .wk-types__lead { margin: 0 0 16px; color: var(--muted); font-size: 15px; line-height: 1.6; }
-.wk-types__grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+/* Five types wrap to an awkward second row, so they scroll sideways instead,
+   on the same arrows as the photo strips. */
+.wk-types__strip { position: relative; }
+.wk-types__track {
+  list-style: none; margin: 0; padding: 4px 4px 14px; display: flex; gap: 14px;
+  overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: thin;
+}
 .wk-types__item {
+  flex: 0 0 248px; scroll-snap-align: start;
   display: flex; flex-direction: column; overflow: hidden;
   background: var(--paper); border: 1px solid var(--line-14); border-radius: var(--r-lg);
 }
+.wk-types__fade {
+  position: absolute; top: 0; right: 0; bottom: 14px; width: 56px; pointer-events: none;
+  background: linear-gradient(90deg, rgba(255, 253, 248, 0) 0%, rgba(255, 253, 248, 0.92) 100%);
+  border-radius: 0 var(--r-lg) var(--r-lg) 0;
+}
+.wk-types__strip .wk-strip__btn { top: 108px; }
+.wk-types__strip .wk-strip__hint { top: 16px; right: 16px; }
 .wk-types__item--mine { border-color: var(--terracotta); box-shadow: 0 6px 18px rgba(184, 103, 74, 0.14); }
 .wk-types__img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: var(--sage-1); }
 .wk-types__body { padding: 14px 16px 16px; }
@@ -3030,5 +3044,5 @@ input, select, textarea, button { font-family: var(--sans); font-size: 16px; }
 .wk-types__text { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
 .wk-types__more { margin: 16px 0 0; }
 @media (max-width: 640px) {
-  .wk-types__grid { grid-template-columns: 1fr; }
+  .wk-types__item { flex-basis: 78%; }
 }

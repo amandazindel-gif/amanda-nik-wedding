@@ -485,7 +485,7 @@ export const wedding = {
               { icon: "towers", kicker: "Downtown", title: "Old town and Marienplatz", body: [{ text: "Wander the old town and take in some of Marienplatz. Ten minutes from the hotel on the U-Bahn." }] },
               { icon: "waves", kicker: "English Garden", title: "Surf watching, then a float", body: [{ text: "Walk the English Garden and watch the surfers on the Eisbach. Then hop in, float downstream without a worry in the world, and ride the tram back up to where we started. Apparently floating in the river is prohibited, but it's known as a summer pastime, so let's play that one out." }] },
               { icon: "stein", kicker: "Prost", title: "Beer gardens and beer halls", body: [{ text: "The Chinese Tower beer garden in the English Garden, plus maybe a few of Munich's oldest, most famous beer halls. At one of them, I might even get some practice tapping a barrel." }] },
-              { icon: "cutlery", kicker: "Dinner", title: "Group dinner", body: [{ text: "Might be a good idea to eat." }], placeholder: "Placeholder · dinner spot" },
+              { icon: "cutlery", kicker: "Dinner", title: "Group dinner", body: [{ text: "Might be a good idea to eat." }], placeholder: "TBD · dinner spot" },
               { icon: "cocktail", kicker: "After the sun goes down", title: "The night is young", body: [{ text: "We know Europe has some good nightlife to offer." }] },
               { icon: "bed", kicker: "Late", title: "Sleep it off", body: [{ text: "Grab what rest we can. The raft bus leaves early Sunday morning." }] }
             ]
@@ -510,10 +510,15 @@ export const wedding = {
         stay: {
           eyebrow: "Where you're staying",
           name: "KOOS Hotel + Apartments",
+          nameHref: "https://koos-hotel.de/en/",
           where: "Sonnenstraße 18b · city center, by Karlsplatz (Stachus)",
           photos: [
             { src: "assets/weekend-koos-lobby.jpg", alt: "The KOOS lobby with green armchairs, a pink sofa and shelves of books and games" },
-            { src: "assets/weekend-koos-room.jpg", alt: "A bright KOOS room with a double bed, a sofa and big windows onto a tree-lined street" }
+            { src: "assets/weekend-koos-lounge.jpg", alt: "The lounge end of the lobby, with floor-to-ceiling windows onto the street" },
+            { src: "assets/weekend-koos-breakfast.jpg", alt: "The breakfast room: a long buffet, round tables and windows onto the street" },
+            { src: "assets/weekend-koos-room.jpg", alt: "A bright KOOS room with a double bed, a sofa and big windows onto a tree-lined street" },
+            { src: "assets/weekend-koos-worktable.jpg", alt: "High tables and stools against a painted floral mural" },
+            { src: "assets/weekend-koos-green.jpg", alt: "A woven chair among the lobby's plants" }
           ],
           intro: "A family-run hotel right in the middle of the city, a few minutes' walk from Karlsplatz. The apartments have their own kitchen and washing machine, the lobby is green and full of books and games, and there's a quiet courtyard out the back. It's the first vegan-friendly hotel in Europe, it's climate neutral, and dogs are welcome.",
           facts: [
@@ -588,7 +593,7 @@ export const wedding = {
                 body: [{ text: "Drop your bags. Check-in starts at 3 PM." }],
                 link: { text: "Open address in Maps", href: "https://www.google.com/maps/search/?api=1&query=KOOS%20Hotel%20%26%20Apartments%2C%20Sonnenstra%C3%9Fe%2018b%2C%2080331%20M%C3%BCnchen" }
               },
-              { icon: "parasol", kicker: "Evening", title: "Free night", body: [{ text: "Nothing planned yet. Rest up for Saturday." }], placeholder: "Placeholder · Friday night plan, if any" }
+              { icon: "parasol", kicker: "Evening", title: "Free night", body: [{ text: "Nothing planned yet. Rest up for Saturday." }], placeholder: "TBD · Friday night plan, if any" }
             ]
           },
           sat: {
@@ -601,7 +606,7 @@ export const wedding = {
               { icon: "towers", kicker: "Late morning", title: "Stroll around the old town", place: "Marienplatz and around", body: [{ text: "Wander into the old town and see where it takes you. Marienplatz is about fifteen minutes on foot from the hotel." }] },
               { icon: "cutlery", kicker: "Midday", title: "Order food up to the rooftop", place: "Amanda's rooftop at KOOS", body: [{ text: "Order in, eat on the rooftop and share a few drinks. The easiest part of the day." }] },
               { icon: "stein", kicker: "Afternoon", title: "Head to a beer garden", body: [{ text: "Out to a beer garden for the afternoon. The Chinese Tower in the English Garden is the famous one, and Nik's crew may well be there too." }] },
-              { icon: "fork", kicker: "Evening", title: "Dinner", body: [{ text: "Dinner somewhere nearby." }], placeholder: "Placeholder · dinner spot" },
+              { icon: "fork", kicker: "Evening", title: "Dinner", body: [{ text: "Dinner somewhere nearby." }], placeholder: "TBD · dinner spot" },
               { icon: "bed", kicker: "Late", title: "Early night in", body: [{ text: "Call it early. The raft bus leaves first thing Sunday morning." }] }
             ]
           }
@@ -615,7 +620,7 @@ export const wedding = {
       date: "Sunday, June 13",
       lede: "Both crews together, down the Isar all day. Sleep where you slept the nights before.",
       steps: [
-        { icon: "bus", kicker: "Early morning", title: "Bus out of Munich", body: [{ text: "We get picked up at a central spot in Munich and bused about 30 km south to Wolfratshausen, where the raft starts." }], placeholder: "Placeholder · meeting spot and time" },
+        { icon: "bus", kicker: "Early morning", title: "Bus out of Munich", body: [{ text: "We get picked up at a central spot in Munich and bused about 30 km south to Wolfratshausen, where the raft starts." }], placeholder: "TBD · meeting spot and time" },
         {
           icon: "note", kicker: "Cast off", title: "Board the raft",
           body: [{ text: "The brass band strikes up, the rafter calls \"O'zapft is!\" and we push off. Breakfast comes out on board: Leberkäs, sausages, pretzels and rolls." }],
@@ -676,8 +681,8 @@ export const wedding = {
     faqTitle: "Before you float",
     faqs: [
       { q: "How do I get a spot?", a: "Tell Amanda or Nik you're in. Seats on the raft are limited and we need to give them names by end of January." },
-      { q: "What does it cost?", a: "It'll depend on the final count, but roughly €200 per person.", placeholder: "Placeholder · how to pay" },
-      { q: "Where and when do we meet?", a: "A central spot in Munich, early Sunday morning. Each group will head there together.", placeholder: "Placeholder · meeting spot and time" },
+      { q: "What does it cost?", a: "It'll depend on the final count, but roughly €200 per person.", placeholder: "TBD · how to pay" },
+      { q: "Where and when do we meet?", a: "A central spot in Munich, early Sunday morning. Each group will head there together.", placeholder: "TBD · meeting spot and time" },
       { q: "How long is it?", a: "Plan on the whole day. It's about 4 to 6 hours on the water depending on the river, and we land back in Munich around 4 or 5 PM." },
       { q: "What if it rains?", a: "It still goes. The crew puts a tarp up over the raft. It's only called off if the river is too high." },
       { q: "Is there a bathroom?", a: "Yes. There's a toilet on board." },

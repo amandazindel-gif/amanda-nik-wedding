@@ -129,7 +129,8 @@ function stayPanel(p) {
           <div class="wk-types">
             <h4 class="wk-types__title">${esc(s.roomsLabel)}</h4>
             <p class="wk-types__lead">${esc(s.roomsLead)}</p>
-            <ul class="wk-types__grid">${s.roomTypes
+            <div class="wk-types__strip" data-strip-wrap>
+            <ul class="wk-types__track" data-strip tabindex="0" aria-label="Room types, scroll sideways for more">${s.roomTypes
               .map(
                 (t) => `
               <li class="wk-types__item${t.tag ? " wk-types__item--mine" : ""}">
@@ -144,6 +145,11 @@ function stayPanel(p) {
               )
               .join("")}
             </ul>
+              <div class="wk-types__fade" aria-hidden="true"></div>
+              <span class="wk-strip__hint" aria-hidden="true">Swipe for more ›</span>
+              <button type="button" class="wk-strip__btn wk-strip__btn--prev" data-strip-prev aria-label="Previous room type"><span aria-hidden="true">‹</span></button>
+              <button type="button" class="wk-strip__btn wk-strip__btn--next" data-strip-next aria-label="Next room type"><span aria-hidden="true">›</span></button>
+            </div>
             ${s.roomsLink ? `<p class="wk-types__more">${extLink(s.roomsLink, "wk-stay__booklink")}</p>` : ""}
           </div>`
     : "";
