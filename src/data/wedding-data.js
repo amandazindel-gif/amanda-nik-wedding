@@ -697,7 +697,7 @@ export const wedding = {
     faqEyebrow: "Raft questions",
     faqTitle: "Before you float",
     faqs: [
-      { q: "How do I get a spot?", a: "Tell Amanda or Nik you're in. Seats on the raft are limited and we need to give them names by end of January." },
+      { q: "How do I get a spot?", a: "Tell Amanda or Nik you're in. Seats on the raft are limited and we need to give them our numbers and names by mid-January." },
       { q: "What does it cost?", a: "It'll depend on the final count, but roughly €200 per person.", placeholder: "TBD · how to pay" },
       { q: "Where and when do we meet?", a: "A central spot in Munich, early Sunday morning. Each group will head there together.", placeholder: "TBD · meeting spot and time" },
       { q: "How long is it?", a: "Plan on the whole day. It's about 4 to 6 hours on the water depending on the river, and we land back in Munich around 4 or 5 PM." },
