@@ -8,6 +8,7 @@
    ========================================================================= */
 
 export const wedding = {
+  siteUrl: "https://holyschnitzelwedo.com",    /* used for absolute link-preview image URLs */
   weddingISO: "2027-06-17T15:00:00+02:00",     /* PLACEHOLDER · ceremony start */
   rsvpDeadline: "January 31, 2027",
   contactEmail: "hello@amandaandnik.com",      /* PLACEHOLDER · contact address */

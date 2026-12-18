@@ -91,12 +91,20 @@ function daisyHtml(chips) {
  * @param {string} page.desc       meta description
  * @param {string} page.current    nav id to mark as current
  * @param {string} page.body       the page's <main>
+ * @param {string} [page.image]    share image for link previews, e.g. "assets/share-weekend.jpg"
+ * @param {string} [page.imageAlt] alt text for that image
  * @param {string} [page.head]     extra tags for <head>
  * @param {string[]} [page.scripts] module scripts to load, relative to the site root
  * @param {object} config
  */
 export function layout(page, config) {
   const { title, desc, current, body, head = "", scripts = [] } = page;
+  /* Link previews need absolute URLs, so join the site origin onto the asset path. */
+  const origin = (config.siteUrl || "").replace(/\/$/, "");
+  const abs = (path) => (origin ? origin + asset(path) : asset(path));
+  const shareImage = abs(page.image || "assets/hero-c.jpg");
+  const shareAlt = page.imageAlt || "Amanda and Nik";
+  const pageUrl = origin ? origin + url(page.route || "/") : "";
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -108,7 +116,16 @@ export function layout(page, config) {
 <meta property="og:type" content="website">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
-<meta property="og:image" content="${asset("assets/hero-c.jpg")}">
+<meta property="og:image" content="${esc(shareImage)}">
+<meta property="og:image:alt" content="${esc(shareAlt)}">
+${page.image ? `<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+` : ""}${pageUrl ? `
+<meta property="og:url" content="${esc(pageUrl)}">` : ""}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(desc)}">
+<meta name="twitter:image" content="${esc(shareImage)}">
 <link rel="icon" href="${asset("assets/monogram.png")}" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

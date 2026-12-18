@@ -40,7 +40,7 @@ setBase(base);
 const PAGES = [home, story, schedule, travel, stay, explore, wear, guests, faq, rsvp, weekend];
 
 async function writePage(page) {
-  const html = layout(page, { base, daisyChips: wedding.daisyChips });
+  const html = layout(page, { base, siteUrl: wedding.siteUrl, daisyChips: wedding.daisyChips });
   const dir = page.route === "/" ? dist : join(dist, page.route.replace(/^\/|\/$/g, ""));
   await mkdir(dir, { recursive: true });
   await writeFile(join(dir, "index.html"), html, "utf8");
@@ -96,13 +96,14 @@ async function main() {
   </section>
 </main>`
     },
-    { base, daisyChips: wedding.daisyChips }
+    { base, siteUrl: wedding.siteUrl, daisyChips: wedding.daisyChips }
   );
   await writeFile(join(dist, "404.html"), notFound, "utf8");
 
   // Vercel sets VERCEL_PROJECT_PRODUCTION_URL; GitHub Pages passes SITE_ORIGIN.
   const origin =
     process.env.SITE_ORIGIN ||
+    wedding.siteUrl ||
     (process.env.VERCEL_PROJECT_PRODUCTION_URL ? "https://" + process.env.VERCEL_PROJECT_PRODUCTION_URL : "");
   if (origin) {
     const urls = written

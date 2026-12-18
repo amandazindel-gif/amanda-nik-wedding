@@ -417,6 +417,8 @@ ${dayPanels}
     route: "/weekend-before/",
     title: "The weekend before · Amanda & Nik",
     desc: "Munich before the wedding: pick Nik's crew or Amanda's, see your hotel and your days, and raft down the Isar on June 13.",
+    image: "assets/share-weekend.jpg",
+    imageAlt: "Log rafts full of people drifting down the Isar between wooded hills",
     // No `current`: the page is deliberately absent from the nav, so no link
     // should light up while you are on it.
     body,
