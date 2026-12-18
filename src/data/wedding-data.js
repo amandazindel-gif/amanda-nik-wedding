@@ -515,12 +515,30 @@ export const wedding = {
             { src: "assets/weekend-koos-lobby.jpg", alt: "The KOOS lobby with green armchairs, a pink sofa and shelves of books and games" },
             { src: "assets/weekend-koos-room.jpg", alt: "A bright KOOS room with a double bed, a sofa and big windows onto a tree-lined street" }
           ],
+          intro: "A family-run hotel right in the middle of the city, a few minutes' walk from Karlsplatz. The apartments have their own kitchen and washing machine, the lobby is green and full of books and games, and there's a quiet courtyard out the back. It's the first vegan-friendly hotel in Europe, it's climate neutral, and dogs are welcome.",
           facts: [
             { k: "Fly in", v: "Friday, June 11 or Saturday, June 12" },
-            { k: "Rooms", v: "Apartments with 1 to 3 bedrooms." },
+            { k: "Check in", v: "From 3 PM, guaranteed" },
+            { k: "Check out", v: "By 11 AM" },
             { k: "Nearest U-Bahn", v: "Karlsplatz (Stachus) or Sendlinger Tor, a few minutes' walk" }
           ],
+          roomsLabel: "Room types",
+          roomsLead: "Text Amanda and she'll sort out where you're sleeping.",
+          roomsNotes: [
+            { lead: "Apartments", text: " run from one room (29 m², sleeps up to 4) to four rooms (80 m², sleeps up to 8). Every one has a full kitchen, a washing machine and a sofa bed on top of the beds, and the bigger ones have two bathrooms." },
+            { lead: "Double rooms", text: " are 15 to 23 m² for two, if you'd rather just have your own small space. The Plus ones add a kitchen.", link: { text: "See all the room types", href: "https://koos-hotel.de/zimmer/" } }
+          ],
           note: "Amanda has several apartments, so there's room for plus-ones and friends. Text her and she'll save you a bed.",
+          extrasTitle: "Good to know",
+          extras: [
+            "Your phone is your room key. It comes by email and text, so you can go straight up.",
+            "Breakfast runs 7 to 11. Book it online or at reception, it isn't automatically included.",
+            "Reception is staffed around the clock, and they'll hold your bags before check-in or after check-out.",
+            "KOOS Bowls & Bar is downstairs: bowls from 11:30 to 3, and drinks in the evening.",
+            "Guests get 25% off a day pass at body + soul, the gym and spa.",
+            "Free WiFi throughout, and you can buy MVV transit tickets at reception.",
+            "Rooms have air conditioning, a safe and soundproof windows."
+          ],
           mapQuery: "KOOS Hotel & Apartments, Sonnenstraße 18b, 80331 München"
         },
         days: {
@@ -541,13 +559,15 @@ export const wedding = {
           sat: {
             title: "Chill day in Munich",
             date: "Saturday, June 12",
-            lede: "Plans TBD. Friends on Amanda's rooftop, dinner, beer gardens, whatever we feel like.",
+            lede: "Nothing too ambitious. A spa morning, the old town, lunch on the rooftop and a beer garden.",
             photos: [{ src: "assets/munich-marienplatz.jpg", alt: "Munich at sunset from above: the Frauenkirche towers and the New Town Hall over Marienplatz" }],
             steps: [
-              { icon: "plane", kicker: "Morning", title: "Fly in", body: [{ text: "Land at MUC and head to KOOS. Check-in starts at 3 PM, so drop your bags and go explore." }] },
-              { icon: "house", kicker: "Afternoon", title: "Old town and beer gardens", place: "Marienplatz and around", body: [{ text: "Wander the old town and find a beer garden." }] },
-              { icon: "parasol", kicker: "Evening", title: "Rooftop drinks and dinner", place: "Amanda's rooftop at KOOS", body: [{ text: "Friends on the rooftop, then dinner somewhere nearby." }], placeholder: "Placeholder · Saturday plan" },
-              { icon: "bed", kicker: "Late", title: "Early-ish night", body: [{ text: "The raft bus leaves early Sunday morning." }] }
+              { icon: "waves", kicker: "Morning", title: "Spa morning", body: [{ text: "Start slow. KOOS guests get 25% off a day pass at body + soul, the gym and spa, so ask at reception on your way out." }] },
+              { icon: "towers", kicker: "Late morning", title: "Stroll around the old town", place: "Marienplatz and around", body: [{ text: "Wander into the old town and see where it takes you. Marienplatz is about fifteen minutes on foot from the hotel." }] },
+              { icon: "cutlery", kicker: "Midday", title: "Order food up to the rooftop", place: "Amanda's rooftop at KOOS", body: [{ text: "Order in, eat on the rooftop and share a few drinks. The easiest part of the day." }] },
+              { icon: "stein", kicker: "Afternoon", title: "Head to a beer garden", body: [{ text: "Out to a beer garden for the afternoon. The Chinese Tower in the English Garden is the famous one, and Nik's crew may well be there too." }] },
+              { icon: "fork", kicker: "Evening", title: "Dinner", body: [{ text: "Dinner somewhere nearby." }], placeholder: "Placeholder · dinner spot" },
+              { icon: "bed", kicker: "Late", title: "Early night in", body: [{ text: "Call it early. The raft bus leaves first thing Sunday morning." }] }
             ]
           }
         }

@@ -2739,11 +2739,22 @@ input, select, textarea, button { font-family: var(--sans); font-size: 16px; }
   border: 3px solid rgba(79, 93, 72, 0.12); box-shadow: 0 6px 18px rgba(51, 49, 45, 0.06);
   transition: box-shadow 160ms ease, border-color 160ms ease;
 }
-.wk-pathcard:hover { box-shadow: 0 12px 28px rgba(51, 49, 45, 0.14); }
-.wk-pathcard__media { position: relative; display: block; }
+.wk-pathcard:hover, .wk-pathcard:focus-visible { box-shadow: 0 14px 30px rgba(51, 49, 45, 0.16); border-color: var(--line-28); }
+.wk-pathcard__media { position: relative; display: block; overflow: hidden; }
 .wk-pathcard__media img {
   display: block; width: 100%; aspect-ratio: 1 / 1; max-height: 460px; object-fit: cover;
-  background: var(--sage-1); transition: filter 160ms ease;
+  background: var(--sage-1); transition: filter 200ms ease, transform 300ms ease;
+}
+/* The photo is the button, so it has to feel like one: it lifts and brightens
+   under the cursor, and the crew you didn't pick comes back to full colour on
+   hover so it reads as still choosable. */
+.wk-pathcard:hover .wk-pathcard__media img,
+.wk-pathcard:focus-visible .wk-pathcard__media img { transform: scale(1.04); filter: grayscale(0) !important; }
+.wk-pathcard:hover .wk-pathcard__cta { filter: brightness(1.08); }
+@media (prefers-reduced-motion: reduce) {
+  .wk-pathcard__media img { transition: filter 200ms ease; }
+  .wk-pathcard:hover .wk-pathcard__media img,
+  .wk-pathcard:focus-visible .wk-pathcard__media img { transform: none; }
 }
 .wk-pathcard__badge {
   position: absolute; top: 12px; left: 12px; padding: 6px 12px; border-radius: var(--r-pill);
@@ -2764,7 +2775,7 @@ input, select, textarea, button { font-family: var(--sans); font-size: 16px; }
 .wk.is-live[data-path="nik"] .wk-pathcard--forest { border-color: var(--forest); box-shadow: 0 14px 34px rgba(51, 49, 45, 0.18); }
 .wk.is-live[data-path="amanda"] .wk-pathcard--terracotta { border-color: var(--terracotta-link-hover); box-shadow: 0 14px 34px rgba(51, 49, 45, 0.18); }
 .wk.is-live[data-path="nik"] .wk-pathcard--terracotta img,
-.wk.is-live[data-path="amanda"] .wk-pathcard--forest img { filter: grayscale(0.7); }
+.wk.is-live[data-path="amanda"] .wk-pathcard--forest img { filter: grayscale(0.85) brightness(0.94); }
 
 /* --- Your crew ----------------------------------------------------------- */
 .wk-plan .wrap { display: flex; flex-direction: column; gap: 16px; }
@@ -2991,3 +3002,8 @@ input, select, textarea, button { font-family: var(--sans); font-size: 16px; }
   .wk-onward { padding: 26px 20px; }
   .wk-onward__btn { width: 100%; }
 }
+
+/* "Good to know" under a hotel: the small print that only matters once you're
+   actually staying there. */
+.wk-extras { border-top: 1px dashed var(--line-22); padding-top: 18px; }
+.wk-extras__title { font-family: var(--serif); font-size: 19px; font-weight: 600; margin: 0 0 12px; color: var(--ink); }

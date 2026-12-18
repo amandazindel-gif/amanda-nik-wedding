@@ -149,6 +149,14 @@ function stayPanel(p) {
           </div>`
     : "";
 
+  const extras = s.extras
+    ? `
+          <div class="wk-extras">
+            <h4 class="wk-extras__title">${esc(s.extrasTitle)}</h4>
+            <ul class="wk-list">${s.extras.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+          </div>`
+    : "";
+
   return `
       <article class="wk-stay wk-stay--${esc(p.tone)}" data-for-path="${esc(p.id)}" data-for-tab="stay">
         <div class="wk-stay__head">
@@ -163,6 +171,7 @@ function stayPanel(p) {
           </dl>
           ${s.note ? `<p class="wk-stay__note">${esc(s.note)}</p>` : ""}
           ${roomPicker}
+          ${extras}
           <p><a class="btn btn--outline wk-stay__map" href="${maps(s.mapQuery)}" target="_blank" rel="noopener">Open address in Maps</a></p>
         </div>
       </article>`;
