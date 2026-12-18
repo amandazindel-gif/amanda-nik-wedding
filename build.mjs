@@ -26,6 +26,9 @@ import wear from "./src/pages/wear.js";
 import guests from "./src/pages/guests.js";
 import faq from "./src/pages/faq.js";
 import rsvp from "./src/pages/rsvp.js";
+/* Off-nav: reachable at /weekend-before/ only by its link. Deliberately not in
+   NAV_LINKS (src/components/layout.js), which also feeds the footer. */
+import weekend from "./src/pages/weekend.js";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const dist = join(root, "dist");
@@ -34,7 +37,7 @@ const rawBase = process.env.BASE_URL || "/";
 const base = (rawBase.startsWith("/") ? rawBase : "/" + rawBase).replace(/\/*$/, "/");
 setBase(base);
 
-const PAGES = [home, story, schedule, travel, stay, explore, wear, guests, faq, rsvp];
+const PAGES = [home, story, schedule, travel, stay, explore, wear, guests, faq, rsvp, weekend];
 
 async function writePage(page) {
   const html = layout(page, { base, daisyChips: wedding.daisyChips });

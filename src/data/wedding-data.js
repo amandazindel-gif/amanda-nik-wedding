@@ -358,6 +358,209 @@ export const wedding = {
   ],
 
   /* ---------- Ask Daisy ---------- */
+  /* The Munich weekend before the wedding. Its own page at /weekend-before/,
+     deliberately kept out of the nav: the link is handed out directly. */
+  weekend: {
+    eyebrow: "The weekend before · June 11 to 14, 2027 · Munich",
+    title: "Prost, Munich!",
+    lede: "Before the wedding, we're kicking things off in Munich. Beer gardens, the old town, Nik's bachelor party, and a float down the Isar on a log raft with a brass band.",
+    heroPhoto: "assets/weekend-munich-hero.jpg",
+    heroAlt: "Munich at sunset from above: the Frauenkirche towers and the New Town Hall over Marienplatz",
+
+    weekEyebrow: "The whole week",
+    weekTitle: "From Munich to the mountains",
+    weekLede: "Here's how the eight days fit together. Munich over the weekend, a couple of free days, then up to Schliersee for the main event.",
+
+    days: [
+      {
+        dow: "Fri", date: "11", title: "Nik's crew flies in", tag: "Nik's crew",
+        body: "Land in Munich, check in at Schwabinger Wahrheit, and kick off the bachelor weekend."
+      },
+      {
+        dow: "Sat", date: "12", title: "Everyone else flies in",
+        groups: [
+          { who: "Nik's crew", what: "The bachelor party. Beer gardens and beers with the boys." },
+          { who: "Amanda's crew", what: "Chill day in Munich. Rooftop drinks, dinner, beer gardens. Plans TBD." }
+        ]
+      },
+      {
+        dow: "Sun", date: "13", title: "Raft day", tag: "Everyone", feature: true,
+        body: "Both crews together, down the Isar all day. Sleep where you slept the nights before.",
+        links: [{ text: "See the raft details", href: "#raft" }]
+      },
+      {
+        dow: "Mon", date: "14", title: "Free day",
+        body: "Yours to do whatever you want. Stay in Munich, day trip to Neuschwanstein Castle or Salzburg, or start heading south to Schliersee."
+      },
+      {
+        dow: "Tue", date: "15", title: "Free day / head to Schliersee",
+        body: "We recommend getting to Schliersee today or Wednesday morning. It's about an hour by train from Munich.",
+        links: [{ text: "How to get there", href: "/travel/" }]
+      },
+      {
+        dow: "Wed", date: "16", title: "Welcome party", tag: "Tracht",
+        body: "Wednesday evening at the Markus Wasmeier Open-Air Museum. Tracht highly encouraged.",
+        links: [{ text: "See the schedule", href: "/schedule/" }, { text: "What to wear", href: "/wear/" }]
+      },
+      {
+        dow: "Thu", date: "17", title: "The wedding",
+        body: "Up the mountain to Stögeralm. Ceremony in the meadow, then dinner and dancing.",
+        links: [{ text: "Wedding day details", href: "/schedule/" }]
+      },
+      {
+        dow: "Fri", date: "18", title: "Chill day in Schliersee",
+        body: "Late breakfast, boat or pool day, no big plans.",
+        links: [{ text: "Things to do", href: "/explore/" }]
+      }
+    ],
+
+    crewsEyebrow: "Where you're staying",
+    crewsTitle: "Pick your crew",
+    crewsLede: "There are two hotel options, either with Nik's crew or Amanda's. Everyone meets up for the raft on Sunday morning together, then sleeps in the same bed again that night.",
+
+    crews: [
+      {
+        tone: "forest",
+        crew: "Nik's crew",
+        name: "Schwabinger Wahrheit",
+        where: "by Geisel · Hohenzollernstraße 5 · Schwabing",
+        photos: [
+          { src: "assets/weekend-schwabinger-room.jpg", label: "Private room", alt: "A private room at Schwabinger Wahrheit with a double bed, a wall-mounted TV and a glass-walled bathroom" },
+          { src: "assets/weekend-schwabinger-dorm.jpg", label: "Shared dorm", alt: "A shared dorm lined with bunk pods, each with its own light and drawers" }
+        ],
+        facts: [
+          { k: "Fly in", v: "Friday, June 11" },
+          { k: "Rooms", v: "Private rooms and shared dorms" },
+          { k: "Nearest U-Bahn", v: "Münchner Freiheit (U3, U6), a few minutes' walk" }
+        ],
+        nights: [
+          { when: "Fri 11", lead: "Chill night.", rest: "Land, check in, find a beer, get some sleep." },
+          { when: "Sat 12", lead: "The bachelor party.", rest: "Beer gardens and beers with the boys." },
+          { when: "Sun 13", lead: "Raft day", rest: "with everyone, then back here for the night." }
+        ],
+        mapQuery: "Schwabinger Wahrheit by Geisel, Hohenzollernstraße 5, 80801 München"
+      },
+      {
+        tone: "brown",
+        crew: "Amanda's crew + everyone else",
+        name: "KOOS Hotel + Apartments",
+        where: "Sonnenstraße 18b · city center, by Karlsplatz (Stachus)",
+        photos: [
+          { src: "assets/weekend-koos-lobby.jpg", label: "Lobby", alt: "The KOOS lobby with green armchairs, a pink sofa and shelves of books and games" },
+          { src: "assets/weekend-koos-room.jpg", label: "Room", alt: "A bright KOOS room with a double bed, a sofa and big windows onto a tree-lined street" }
+        ],
+        facts: [
+          { k: "Fly in", v: "Friday, June 11 or Saturday, June 12" },
+          { k: "Rooms", v: "Apartments with 1 to 3 bedrooms." },
+          { k: "Nearest U-Bahn", v: "Karlsplatz (Stachus) or Sendlinger Tor, a few minutes' walk" }
+        ],
+        note: "Amanda has several apartments, so there's room for plus-ones and friends. Text her and she'll save you a bed.",
+        nights: [
+          { when: "Sat 12", lead: "Chill day in Munich.", rest: "Plans TBD. Friends on Amanda's rooftop, dinner, beer gardens, whatever we feel like." },
+          { when: "Sun 13", lead: "Raft day", rest: "with everyone, then back here for the night." }
+        ],
+        mapQuery: "KOOS Hotel & Apartments, Sonnenstraße 18b, 80331 München"
+      }
+    ],
+
+    crewsPlaceholder: "Placeholder · room costs, check-in and check-out dates, and how to pay",
+
+    raft: {
+      eyebrow: "Sunday, June 13 · Both crews",
+      title: "Raft day on the Isar",
+      lede: "This is the big one. A giant log raft, a brass band, a keg, and about 30 km of river from Wolfratshausen back into Munich, with wooden raft slides along the way. It's an old Bavarian tradition and an all-day party.",
+      photo: "assets/weekend-raft-isar.jpg",
+      photoAlt: "Log rafts full of people drifting down a calm, green stretch of the Isar between wooded hills",
+      stats: [
+        { v: "~30 km", k: "Wolfratshausen to Thalkirchen" },
+        { v: "4 to 6 hrs", k: "On the water, depending on the river" },
+        { v: "3 slides", k: "The longest is 365 m with an 18 m drop" },
+        { v: "Rain or shine", k: "A tarp goes up if it pours" }
+      ],
+      timelineTitle: "How the day goes",
+      timeline: [
+        {
+          when: "Early morning", what: "Bus out of Munich",
+          body: "We get picked up at a central spot in Munich and bused about 30 km south to Wolfratshausen, where the raft starts.",
+          placeholder: "Placeholder · meeting spot and time"
+        },
+        {
+          when: "Cast off", what: "Board the raft",
+          body: "The brass band strikes up, the rafter calls \"O'zapft is!\" and we push off. Breakfast comes out on board: Leberkäs, sausages, pretzels and rolls."
+        },
+        {
+          when: "Midday · 2.5 to 3 hrs in", what: "Lunch at Mühltal",
+          body: "We pull in at the beer garden at Gasthaus zur Mühle for roast pork and dumplings. An hour or so off the raft. If the weather's bad, lunch moves indoors."
+        },
+        {
+          when: "Afternoon", what: "The slides",
+          body: "Back on the river for the raft slides, including the big one at Mühltal: 365 m long with an 18 m drop. Then past the Georgenstein, a rock sitting right in the middle of the river."
+        },
+        {
+          when: "Around 4 to 5 PM", what: "Land in Thalkirchen",
+          body: "We tie up at the Floßlände in Thalkirchen, back in Munich. The U3 at Thalkirchen (Tierpark) is a short walk: ride it to Sendlinger Tor for KOOS, or Münchner Freiheit for Schwabinger Wahrheit.",
+          link: { text: "Where we land", href: "https://www.google.com/maps/search/?api=1&query=Zentrall%C3%A4nde%20Thalkirchen%2C%20M%C3%BCnchen" }
+        },
+        {
+          when: "Sunday night", what: "Same bed as last night",
+          body: "We'll see where the wind takes us, but at the end of the night, the plan would be for everyone to sleep where they stayed Friday and Saturday."
+        }
+      ],
+      includedTitle: "What's included",
+      included: [
+        "Bus from Munich to the start",
+        "A live brass band on board",
+        "Draft beer, water and lemonade on the raft",
+        "Bavarian breakfast on board",
+        "Lunch at Mühltal (drinks there are extra)",
+        "A beer stein to take home",
+        "A toilet on board"
+      ],
+      bringTitle: "What to bring",
+      bring: [
+        "Sturdy closed shoes. They stay on all day.",
+        "Casual clothes you don't mind getting wet",
+        "A rain layer, just in case",
+        "Sunscreen, sunglasses and a hat",
+        "Some cash for drinks at lunch",
+        "A zip bag or dry bag for your phone"
+      ],
+      trachtLead: "Tracht?",
+      trachtRest: "Fair game, but optional. Save the good stuff for Wednesday.",
+      sourcePre: "Want the full rundown? The raft company has the ",
+      sourceText: "route and schedule",
+      sourceHref: "https://isarflossfahrten.biz/en/route-und-ablauf/",
+      sourcePost: "."
+    },
+
+    faqEyebrow: "Raft questions",
+    faqTitle: "Before you float",
+    faqs: [
+      { q: "How do I get a spot?", a: "Tell Amanda or Nik you're in. Seats on the raft are limited and we need to give them names by end of January.", placeholder: "Placeholder · sign-up deadline" },
+      { q: "What does it cost?", a: "Price is $210 per person.", placeholder: "Placeholder · cost and payment" },
+      { q: "Where and when do we meet?", a: "A central spot in Munich, early Sunday morning. Each group will head there together.", placeholder: "Placeholder · meeting spot and time" },
+      { q: "How long is it?", a: "Plan on the whole day. It's about 4 to 6 hours on the water depending on the river, and we land back in Munich around 4 or 5 PM." },
+      { q: "What if it rains?", a: "It still goes. The crew puts a tarp up over the raft. It's only called off if the river is too high." },
+      { q: "Is there a bathroom?", a: "Yes. There's a toilet on board." },
+      { q: "Will I get wet?", a: "Maybe a splash on the slides. Wear shoes and clothes you don't mind getting a little wet." },
+      { q: "Can I jump in for a swim?", a: "Only if the rafter says so. He knows where the river gets shallow. And no pushing anyone else in." },
+      { q: "Can kids come?", a: "The raft isn't suited to kids under 12. Little ones are best off in Munich with a sitter or family for the day." },
+      { q: "Where do I sleep Sunday night?", a: "Same place as Friday and Saturday. Schwabinger Wahrheit for Nik's crew, KOOS for everyone else." }
+    ],
+
+    closing: {
+      eyebrow: "Monday on",
+      title: "Then, to the lake",
+      body: "Monday and Tuesday are yours. Get to Schliersee on Tuesday or Wednesday morning: the blue-and-white BRB train runs from München Hauptbahnhof toward Bayrischzell and takes about an hour.",
+      links: [
+        { text: "Getting to Schliersee", href: "/travel/" },
+        { text: "Where to stay there", href: "/stay/" },
+        { text: "Wedding week schedule", href: "/schedule/" }
+      ],
+      footer: "Questions about the weekend? Just text Nik or Amanda."
+    }
+  },
+
   daisyChips: [
     "When and where is the wedding?",
     "How do I get to Schliersee?",

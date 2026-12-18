@@ -2664,3 +2664,216 @@ input, select, textarea, button { font-family: var(--sans); font-size: 16px; }
   line-height: 1.55;
   color: var(--muted);
 }
+
+/* =========================================================================
+   The weekend before (/weekend-before/)
+   Off-nav page. Munich, the two crews, and raft day on the Isar.
+   ========================================================================= */
+
+/* --- Hero ---------------------------------------------------------------- */
+.wk-hero { position: relative; min-height: 520px; display: flex; align-items: flex-end; overflow: hidden; }
+.wk-hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 42%; }
+/* Two passes: down the frame, and in from the left, so the lede stays legible
+   where it crosses the sunlit face of the New Town Hall. */
+.wk-hero__scrim {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, rgba(34, 38, 30, 0.62) 0%, rgba(34, 38, 30, 0.34) 46%, rgba(34, 38, 30, 0.04) 78%),
+    linear-gradient(180deg, rgba(34, 38, 30, 0.22) 0%, rgba(34, 38, 30, 0.16) 40%, rgba(34, 38, 30, 0.74) 100%);
+}
+.wk-hero__inner { position: relative; width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 16px 44px; color: var(--paper); }
+.wk-hero__eyebrow {
+  font-family: var(--sans); font-size: 11.5px; font-weight: 600;
+  letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255, 253, 248, 0.92); margin: 0 0 10px;
+}
+.wk-hero__title { font-family: var(--serif); font-size: 64px; line-height: 1.02; font-weight: 400; margin: 0 0 14px; }
+.wk-hero__lede { max-width: 560px; font-size: 17px; line-height: 1.55; color: rgba(255, 253, 248, 0.95); margin: 0 0 22px; }
+.wk-hero__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* --- Section heads ------------------------------------------------------- */
+.wk-head { text-align: center; max-width: 640px; margin: 0 auto 26px; }
+.wk-head h2 { font-family: var(--serif); font-size: 34px; line-height: 1.12; font-weight: 400; margin: 6px 0 0; color: var(--ink); }
+.wk-head__lede { font-size: 16px; line-height: 1.6; color: var(--muted); margin: 12px 0 0; }
+.wk-head--left { text-align: left; margin-left: 0; }
+
+/* --- The eight days ------------------------------------------------------ */
+.wk-days { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.wk-day {
+  display: grid; grid-template-columns: 64px 1fr; gap: 18px;
+  background: var(--paper); border: 1px solid var(--line-14); border-radius: var(--r-lg); padding: 18px 22px;
+}
+.wk-day__date { margin: 0; text-align: center; }
+.wk-day__date span {
+  display: block; font-family: var(--sans); font-size: 10.5px; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint);
+}
+.wk-day__date b { display: block; font-family: var(--serif); font-size: 30px; font-weight: 400; line-height: 1.1; color: var(--ink); }
+.wk-day__title {
+  font-family: var(--serif); font-size: 21px; font-weight: 400; margin: 0 0 6px;
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px; color: var(--ink);
+}
+.wk-day__body, .wk-day__group { font-size: 15px; line-height: 1.6; color: var(--muted); margin: 0 0 6px; }
+.wk-day__group:last-of-type { margin-bottom: 0; }
+.wk-day__links { display: flex; flex-wrap: wrap; gap: 18px; margin: 10px 0 0; }
+.wk-day__links a {
+  font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--terracotta);
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.wk-day__links a:hover { color: var(--terracotta-link-hover); }
+
+.wk-tag {
+  display: inline-block; font-family: var(--sans); font-size: 10px; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--sage);
+  background: var(--sage-1); border-radius: var(--r-pill); padding: 4px 10px;
+}
+.wk-tag--quiet { margin-right: 8px; vertical-align: 1px; }
+
+/* Sunday is the one everybody has to be there for, so it reads as the anchor. */
+.wk-day--feature { background: var(--forest); border-color: var(--forest); }
+.wk-day--feature .wk-day__date span { color: rgba(255, 253, 248, 0.7); }
+.wk-day--feature .wk-day__date b,
+.wk-day--feature .wk-day__title { color: var(--paper); }
+.wk-day--feature .wk-day__body { color: rgba(255, 253, 248, 0.86); }
+.wk-day--feature .wk-tag { color: var(--forest-dark); background: rgba(255, 253, 248, 0.9); }
+.wk-day--feature .wk-day__links a { color: var(--paper); }
+.wk-day--feature .wk-day__links a:hover { color: #F2E7D5; }
+
+/* --- The two crews ------------------------------------------------------- */
+.wk-crews { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.wk-crew { background: var(--paper); border: 1px solid var(--line-14); border-radius: var(--r-lg); overflow: hidden; }
+.wk-crew__shots { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+.wk-shot { position: relative; margin: 0; }
+.wk-shot img { display: block; width: 100%; height: 190px; object-fit: cover; }
+.wk-shot figcaption {
+  position: absolute; left: 10px; bottom: 10px;
+  font-family: var(--sans); font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--ink); background: var(--paper); border-radius: var(--r-pill); padding: 5px 11px;
+}
+.wk-crew__head { padding: 18px 22px 20px; color: var(--paper); }
+.wk-crew--forest .wk-crew__head { background: var(--forest); }
+.wk-crew--brown .wk-crew__head { background: var(--brown); }
+.wk-crew__who {
+  font-family: var(--sans); font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; color: rgba(255, 253, 248, 0.78); margin: 0 0 6px;
+}
+.wk-crew__name { font-family: var(--serif); font-size: 29px; line-height: 1.1; font-weight: 400; margin: 0 0 8px; color: var(--paper); }
+.wk-crew__where { font-size: 14px; line-height: 1.5; color: rgba(255, 253, 248, 0.82); margin: 0; }
+.wk-crew__body { padding: 20px 22px 22px; }
+.wk-crew__facts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; margin: 0 0 18px; }
+.wk-crew__facts dt {
+  font-family: var(--sans); font-size: 10px; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--faint); margin: 0 0 4px;
+}
+.wk-crew__facts dd { font-size: 15px; line-height: 1.5; color: var(--ink); margin: 0; }
+.wk-crew__note {
+  background: var(--warm-3); border-radius: 14px; padding: 14px 16px;
+  font-size: 14.5px; line-height: 1.6; color: var(--muted); margin: 0 0 18px;
+}
+.wk-nights { list-style: none; margin: 0 0 20px; padding: 16px 0 0; border-top: 1px dashed var(--line-22); display: flex; flex-direction: column; gap: 12px; }
+.wk-nights li { display: grid; grid-template-columns: 62px 1fr; gap: 12px; font-size: 14.5px; line-height: 1.55; color: var(--muted); }
+.wk-nights b { color: var(--ink); }
+.wk-night__when {
+  font-family: var(--sans); font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--terracotta); padding-top: 3px;
+}
+.wk-crew__cta { width: 100%; justify-content: center; }
+
+/* --- Raft day ------------------------------------------------------------ */
+.wk-raft__photo { display: block; width: 100%; height: 380px; object-fit: cover; border-radius: var(--r-lg); margin: 0 0 20px; }
+.wk-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 0 0 20px; }
+.wk-stat { background: var(--paper); border: 1px solid var(--line-14); border-radius: 14px; padding: 16px 18px; }
+.wk-stat__v { font-family: var(--serif); font-size: 25px; font-weight: 400; line-height: 1.1; color: var(--ink); margin: 0 0 6px; }
+.wk-stat__k { font-size: 13px; line-height: 1.45; color: var(--muted); margin: 0; }
+
+.wk-raft__cols { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.wk-panel { background: var(--paper); border: 1px solid var(--line-14); border-radius: var(--r-lg); padding: 24px 26px; }
+.wk-panel--side { background: var(--warm-3); }
+.wk-panel__title { font-family: var(--serif); font-size: 23px; font-weight: 400; margin: 0 0 18px; color: var(--ink); }
+.wk-panel__title--second { margin-top: 24px; }
+
+.wk-steps { list-style: none; margin: 0; padding: 0; }
+.wk-step { position: relative; padding: 0 0 22px 24px; border-left: 1px solid var(--line-22); }
+.wk-step:last-child { padding-bottom: 0; border-left-color: transparent; }
+.wk-step::before {
+  content: ""; position: absolute; left: -5px; top: 5px; width: 9px; height: 9px;
+  border-radius: 50%; background: var(--sage);
+}
+.wk-step__when {
+  font-family: var(--sans); font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--terracotta); margin: 0 0 4px;
+}
+.wk-step__what { font-family: var(--serif); font-size: 19px; font-weight: 400; margin: 0 0 6px; color: var(--ink); }
+.wk-step__body { font-size: 14.5px; line-height: 1.6; color: var(--muted); margin: 0; }
+.wk-step__link { margin: 8px 0 0; }
+.wk-step__link a {
+  font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--terracotta);
+  text-decoration: underline; text-underline-offset: 3px;
+}
+
+.wk-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+.wk-list li { position: relative; padding-left: 18px; font-size: 14.5px; line-height: 1.55; color: var(--muted); }
+.wk-list li::before { content: ""; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--sand); }
+.wk-tracht { font-size: 14.5px; line-height: 1.6; color: var(--muted); margin: 18px 0 0; padding-top: 16px; border-top: 1px dashed var(--line-22); }
+.wk-tracht b { color: var(--ink); }
+.wk-source { font-size: 14.5px; line-height: 1.6; color: var(--muted); margin: 20px 0 0; }
+
+/* --- Raft questions ------------------------------------------------------ */
+.wk-faqs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.wk-faq { background: var(--paper); border: 1px solid var(--line-14); border-radius: 16px; padding: 20px 22px; }
+.wk-faq h3 { font-family: var(--serif); font-size: 19px; font-weight: 400; margin: 0 0 8px; color: var(--ink); }
+.wk-faq p { font-size: 14.5px; line-height: 1.6; color: var(--muted); margin: 0; }
+
+/* --- Closing panel ------------------------------------------------------- */
+.wk-close { background: var(--forest); border-radius: var(--r-lg); padding: 34px 36px; color: var(--paper); }
+.wk-close__grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: center; }
+.wk-close__eyebrow {
+  font-family: var(--sans); font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; color: rgba(255, 253, 248, 0.72); margin: 0 0 8px;
+}
+.wk-close__title { font-family: var(--serif); font-size: 32px; line-height: 1.1; font-weight: 400; margin: 0 0 12px; color: var(--paper); }
+.wk-close__body { font-size: 15.5px; line-height: 1.6; color: rgba(255, 253, 248, 0.9); margin: 0; max-width: 460px; }
+.wk-close__links { display: flex; flex-direction: column; gap: 10px; }
+.wk-close__btn { background: var(--paper); color: var(--forest-dark); justify-content: center; white-space: nowrap; }
+.wk-close__btn:hover { background: #F2E7D5; color: var(--forest-dark); }
+.wk-close__footer {
+  margin: 26px 0 0; padding-top: 20px; border-top: 1px solid rgba(255, 253, 248, 0.22);
+  font-size: 14.5px; color: rgba(255, 253, 248, 0.8);
+}
+
+/* --- Still-to-confirm markers -------------------------------------------- */
+.wk-placeholder {
+  display: inline-block; font-family: var(--sans); font-size: 10.5px; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--terracotta);
+  background: var(--blush); border: 1px dashed rgba(184, 103, 74, 0.45);
+  border-radius: var(--r-pill); padding: 5px 12px; margin: 10px 0 0;
+}
+.wk-placeholder--wide { display: block; text-align: center; margin: 20px auto 0; max-width: max-content; }
+
+/* --- Narrow -------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .wk-crews, .wk-raft__cols { grid-template-columns: minmax(0, 1fr); }
+  .wk-faqs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wk-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wk-close__grid { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .wk-close__links { flex-direction: row; flex-wrap: wrap; }
+}
+
+@media (max-width: 640px) {
+  .wk-hero { min-height: 460px; }
+  .wk-hero__title { font-size: 44px; }
+  .wk-hero__lede { font-size: 16px; }
+  .wk-head h2 { font-size: 28px; }
+  .wk-day { grid-template-columns: 50px 1fr; gap: 14px; padding: 16px 18px; }
+  .wk-day__date b { font-size: 25px; }
+  .wk-day__title { font-size: 19px; }
+  .wk-faqs { grid-template-columns: minmax(0, 1fr); }
+  .wk-crew__facts { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .wk-crew__head, .wk-crew__body { padding-left: 18px; padding-right: 18px; }
+  .wk-crew__name { font-size: 25px; }
+  .wk-panel { padding: 20px 18px; }
+  .wk-raft__photo { height: 240px; }
+  .wk-shot img { height: 140px; }
+  .wk-close { padding: 26px 20px; }
+  .wk-close__title { font-size: 27px; }
+  .wk-close__btn { width: 100%; }
+}
