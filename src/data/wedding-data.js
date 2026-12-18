@@ -568,7 +568,7 @@ export const wedding = {
             }
           ],
           roomsLink: { text: "See all eight room types at KOOS", href: "https://koos-hotel.de/en/rooms/" },
-          note: "Amanda has several apartments, so there's room for plus-ones and friends. Text her and she'll save you a bed.",
+          note: "Amanda has several rooms and apartments reserved, so there's room for plus-ones and friends. Text her and let her know what room type you want, if you don't mind sharing a bed, and she'll get you in the right room!",
           extrasTitle: "Good to know",
           extras: [
             "Your phone is your room key. It comes by email and text, so you can go straight up.",
