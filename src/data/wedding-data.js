@@ -523,11 +523,46 @@ export const wedding = {
             { k: "Nearest U-Bahn", v: "Karlsplatz (Stachus) or Sendlinger Tor, a few minutes' walk" }
           ],
           roomsLabel: "Room types",
-          roomsLead: "Text Amanda and she'll sort out where you're sleeping.",
-          roomsNotes: [
-            { lead: "Apartments", text: " run from one room (29 m², sleeps up to 4) to four rooms (80 m², sleeps up to 8). Every one has a full kitchen, a washing machine and a sofa bed on top of the beds, and the bigger ones have two bathrooms." },
-            { lead: "Double rooms", text: " are 15 to 23 m² for two, if you'd rather just have your own small space. The Plus ones add a kitchen.", link: { text: "See all the room types", href: "https://koos-hotel.de/zimmer/" } }
+          roomsLead: "Text Amanda and she'll sort out where you're sleeping. Every one of these has air conditioning, a safe and free WiFi.",
+          roomTypes: [
+            {
+              name: "Double Room Plus",
+              meta: "23 m² · up to 2 people · 1 bathroom",
+              body: "One room with a double bed that can be split into two singles if you ask. Kitchenette with a fridge, cooktop and microwave, a step-free bathroom with a shower, and a washing machine. The smallest room that still has a kitchen.",
+              photo: "assets/weekend-koos-double-plus.jpg",
+              alt: "A double room at KOOS with a wide bed, pale wood and a window onto the street"
+            },
+            {
+              name: "1 Room Apartment",
+              meta: "29 m² · up to 4 people · 1 bathroom",
+              body: "A studio. One room with a double bed, plus a pull-out sofa bed for two more, so everything is in the same space. Kitchenette with a fridge, cooktop and microwave, and a step-free bathroom with a shower.",
+              photo: "assets/weekend-koos-apt-1.jpg",
+              alt: "A KOOS studio apartment with a bed, a sofa and a kitchenette along one wall"
+            },
+            {
+              name: "2 Room Apartment",
+              meta: "34 m² · up to 4 people · 1 bathroom",
+              body: "A separate bedroom with a double bed, and a living room with a pull-out sofa bed for two. Kitchenette, step-free bathroom with a shower, and a washing machine. Ask for this one if you want a door between you and whoever is on the sofa.",
+              photo: "assets/weekend-koos-apt-2.jpg",
+              alt: "A KOOS two-room apartment: a living room with a sofa, a table and a kitchenette"
+            },
+            {
+              name: "3 Room Apartment",
+              meta: "70 m² · up to 6 people · 2 bathrooms",
+              body: "Two bedrooms with double beds, a living room with a pull-out sofa bed for two, and two step-free bathrooms. Full kitchenette and a TV in every room. This is the one for a group that wants to stay together.",
+              photo: "assets/weekend-koos-apt-3.jpg",
+              alt: "A KOOS three-room apartment with an open living room and kitchen"
+            },
+            {
+              name: "Rooftop Suite",
+              meta: "120 m² · up to 4 people · 2 bathrooms",
+              body: "Top floor, with its own lift access. A big living room with an open kitchen, two bedrooms with double beds, a proper dining table, and two bathrooms, one with a whirlpool tub. Off the living room is a furnished 30 m² roof terrace looking out over the city, which is where we are eating on Saturday.",
+              photo: "assets/weekend-koos-rooftop.jpg",
+              alt: "The KOOS Rooftop Suite: an open living room and kitchen leading out to a roof terrace",
+              tag: "Where Amanda is staying"
+            }
           ],
+          roomsLink: { text: "See all eight room types at KOOS", href: "https://koos-hotel.de/en/rooms/" },
           note: "Amanda has several apartments, so there's room for plus-ones and friends. Text her and she'll save you a bed.",
           extrasTitle: "Good to know",
           extras: [

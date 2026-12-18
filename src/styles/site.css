@@ -3007,3 +3007,28 @@ input, select, textarea, button { font-family: var(--sans); font-size: 16px; }
    actually staying there. */
 .wk-extras { border-top: 1px dashed var(--line-22); padding-top: 18px; }
 .wk-extras__title { font-family: var(--serif); font-size: 19px; font-weight: 600; margin: 0 0 12px; color: var(--ink); }
+
+/* The hotel's own room types, one card each: photo, size, who it sleeps. */
+.wk-types { border-top: 1px dashed var(--line-22); padding-top: 18px; }
+.wk-types__title { font-family: var(--serif); font-size: 19px; font-weight: 600; margin: 0 0 6px; color: var(--ink); }
+.wk-types__lead { margin: 0 0 16px; color: var(--muted); font-size: 15px; line-height: 1.6; }
+.wk-types__grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.wk-types__item {
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--paper); border: 1px solid var(--line-14); border-radius: var(--r-lg);
+}
+.wk-types__item--mine { border-color: var(--terracotta); box-shadow: 0 6px 18px rgba(184, 103, 74, 0.14); }
+.wk-types__img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: var(--sage-1); }
+.wk-types__body { padding: 14px 16px 16px; }
+.wk-types__tag {
+  display: inline-block; margin: 0 0 8px; padding: 4px 10px; border-radius: var(--r-pill);
+  background: var(--terracotta); color: #fff; font-family: var(--sans); font-size: 11px;
+  font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.wk-types__name { font-family: var(--serif); font-size: 20px; font-weight: 600; margin: 0 0 4px; color: var(--ink); }
+.wk-types__meta { margin: 0 0 8px; font-family: var(--sans); font-size: 13px; color: var(--faint); }
+.wk-types__text { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
+.wk-types__more { margin: 16px 0 0; }
+@media (max-width: 640px) {
+  .wk-types__grid { grid-template-columns: 1fr; }
+}

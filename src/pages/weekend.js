@@ -122,6 +122,32 @@ function stayPanel(p) {
               </div>`
     : "";
 
+  // Amanda's crew picks from the hotel's own room types, so each one gets its
+  // photo, its size and who it sleeps.
+  const roomTypes = s.roomTypes
+    ? `
+          <div class="wk-types">
+            <h4 class="wk-types__title">${esc(s.roomsLabel)}</h4>
+            <p class="wk-types__lead">${esc(s.roomsLead)}</p>
+            <ul class="wk-types__grid">${s.roomTypes
+              .map(
+                (t) => `
+              <li class="wk-types__item${t.tag ? " wk-types__item--mine" : ""}">
+                <img class="wk-types__img" src="${asset(t.photo)}" alt="${esc(t.alt)}" loading="lazy">
+                <div class="wk-types__body">
+                  ${t.tag ? `<p class="wk-types__tag">${esc(t.tag)}</p>` : ""}
+                  <h5 class="wk-types__name">${esc(t.name)}</h5>
+                  <p class="wk-types__meta">${esc(t.meta)}</p>
+                  <p class="wk-types__text">${esc(t.body)}</p>
+                </div>
+              </li>`
+              )
+              .join("")}
+            </ul>
+            ${s.roomsLink ? `<p class="wk-types__more">${extLink(s.roomsLink, "wk-stay__booklink")}</p>` : ""}
+          </div>`
+    : "";
+
   const roomPicker = s.rooms
     ? `
           <div class="wk-rooms">
@@ -171,6 +197,7 @@ function stayPanel(p) {
           </dl>
           ${s.note ? `<p class="wk-stay__note">${esc(s.note)}</p>` : ""}
           ${roomPicker}
+          ${roomTypes}
           ${extras}
           <p><a class="btn btn--outline wk-stay__map" href="${maps(s.mapQuery)}" target="_blank" rel="noopener">Open address in Maps</a></p>
         </div>
