@@ -376,7 +376,7 @@ export const wedding = {
     ],
 
     pathEyebrow: "Pick your path",
-    pathTitle: "Whose crew are you in?",
+    pathTitle: "Whose crew are you joining?",
     pathLede: "Tap one to see your hotel and your weekend, day by day. Everyone meets up for the raft on Sunday.",
 
     dayTabs: [
