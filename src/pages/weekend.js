@@ -418,7 +418,7 @@ ${dayPanels}
     title: "The weekend before · Amanda & Nik",
     desc: "Munich before the wedding: pick Nik's crew or Amanda's, see your hotel and your days, and raft down the Isar on June 13.",
     image: "assets/share-weekend.jpg",
-    imageAlt: "Amanda and Nik in Tracht under the Willkommen zum Oktoberfest arch in Munich",
+    imageAlt: "A log raft on the Isar packed with people under red umbrellas, a brass band playing on deck",
     // No `current`: the page is deliberately absent from the nav, so no link
     // should light up while you are on it.
     body,
